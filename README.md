@@ -2,10 +2,9 @@
 
 # scopegraph
 
-**An AI scoping runtime for projects that don't exist in isolation.**
-It maps a new project against the IT estate it will inherit — dependencies, past
-decisions, inherited constraints, parallel initiatives — and **challenges the need**
-with findings that each cite a real node in the graph.
+**What if a new project team could draw on years of organisational memory from day one?**
+
+An AI agent uses a knowledge graph to challenge a project proposal and show the decisions, systems and dependencies behind each finding.
 
 [![CI](https://github.com/LoicLang/scopegraph/actions/workflows/ci.yml/badge.svg)](https://github.com/LoicLang/scopegraph/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
@@ -14,28 +13,22 @@ with findings that each cite a real node in the graph.
 
 </div>
 
+## Why I built it
+
+Imagine you’ve spent a month designing a project. Someone joins a meeting, looks at the diagram and says, “We tried that three years ago. Have you talked to the team that owns that system?”
+
+I want that conversation on day one. And I want a new colleague to have the same chance of finding that team as someone who’s worked here for fifteen years.
+
+[Use Case Assistant](https://github.com/LoicLang/use-case-assistant) explores how AI can help someone explain what they want to change. Building it left me with a question. **How can an AI challenge a project when the most important facts are the ones nobody thought to put in the brief?**
+
+Here I use a fictional bank. Describe a project in a sentence and scopegraph follows links through the bank’s systems and past decisions. It asks follow-up questions and challenges the proposal. Each claim needs a source in the graph. The runtime flags unsupported claims so you can see where the model overreached.
+
+What worries me most is the dependency it never finds. I keep [the retrieval trade-offs and known limits](docs/known-limits.md) alongside the demo.
+
 > **Status — W1→W3 built and benched.** The ecosystem graph, the hybrid retrieval, the
 > deterministic interview, and the full **LLM challenge layer** (grounded claims +
 > governance pull + fidelity guards) work end-to-end across three models. W4 (dossier
 > render, write-back, formal eval run) is next. 234 hermetic tests, CI green.
-
----
-
-## Why I built it
-
-Every scoping tool I've met treats a project as if it arrived alone: *what's your goal,
-who are the users, what's the budget?* In a real IT estate — a bank's especially — a new
-project inherits constraints from decisions made years ago, depends on systems nobody on
-the team has heard of, and collides with initiatives running in parallel. That
-propagation is invisible to a form. It surfaces later, as an incident or a rebuild.
-
-scopegraph makes it visible up front. You describe a project in one sentence; it walks
-the graph of what already exists, conducts a short context-aware interview, then
-**challenges the framing** — stating what the project really is and what it inherits,
-with every constraint and risk grounded in an existing node. The LLM proposes; a
-deterministic runtime decides, and rejects anything ungrounded *visibly*. The point is
-not a smarter form. It is to move the hidden, expensive context to the front of the
-conversation, where it is cheap.
 
 Full pivot story (from a multi-agent predecessor): [docs/adr/0000-pivot-from-mas.md](docs/adr/0000-pivot-from-mas.md).
 
